@@ -39,7 +39,7 @@ x-traefik-labels-api: &labels_api
 
 services:
   traefik:
-    image: traefik:v3.1
+    image: traefik:v3.6
     command:
       - --accesslog=true
       - --log.level=INFO
@@ -72,7 +72,7 @@ services:
       traefik.enable: "true"
 
       # Redirect all HTTP → HTTPS
-      traefik.http.routers.http-catchall.rule: HostRegexp(`{any:.+}`)
+      traefik.http.routers.http-catchall.rule: HostRegexp(`.+`)
       traefik.http.routers.http-catchall.entrypoints: web
       traefik.http.routers.http-catchall.middlewares: redirect-https
       traefik.http.middlewares.redirect-https.redirectscheme.scheme: https

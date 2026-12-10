@@ -20,7 +20,7 @@ x-api: &lbl_api
 
 services:
   traefik:
-    image: traefik:v3.1
+    image: traefik:v3.6
     command:
       - --providers.file.directory=/etc/traefik/dynamic
       - --providers.file.watch=true
