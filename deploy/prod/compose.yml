@@ -76,6 +76,7 @@ services:
       traefik.http.routers.http-catchall.entrypoints: web
       traefik.http.routers.http-catchall.middlewares: redirect-https
       traefik.http.middlewares.redirect-https.redirectscheme.scheme: https
+      traefik.http.middlewares.redirect-https.redirectscheme.permanent: "true"
 
       # ------- Security headers (safe defaults) -------
       traefik.http.middlewares.secure-headers.headers.stsSeconds: "31536000"
